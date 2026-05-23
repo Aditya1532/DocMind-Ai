@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Documentation | DocuMind AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .result-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .top-bar h1 {
+            color: #38bdf8;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: #38bdf8;
+            color: #0f172a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: #0ea5e9;
+        }
+
+        .section {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0px 0px 15px rgba(56, 189, 248, 0.15);
+        }
+
+        .section h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .content-box {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.7;
+            color: #e2e8f0;
+        }
+
+        .email-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .email-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #334155;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .email-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+
+            .top-bar {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .email-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="result-container">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+
+            <h1>Generated Documentation</h1>
+
+            <div class="action-buttons">
+
+                <a href="/" class="action-btn">
+                    New Upload
+                </a>
+
+                <a href="/dashboard" class="action-btn">
+                    Dashboard
+                </a>
+
+                <button class="action-btn">
+                    Download Docs
+                </button>
+
+                <button class="action-btn" type="button" onclick="document.getElementById('email-panel').scrollIntoView({ behavior: 'smooth' }); document.getElementById('email').focus();">
+                    Send Email
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Project Info -->
+        <div class="section">
+
+            <h2>Project Information</h2>
+
+            <div class="content-box">
+
+Project Name:
+{{ project_name }}
+
+Generated On:
+{{ generated_date }}
+
+            </div>
+
+        </div>
+
+        <!-- AI Documentation -->
+        <div class="section">
+
+            <h2>Technical Documentation</h2>
+
+            <div class="content-box">
+{{ documentation }}
+            </div>
+
+        </div>
+
+        <!-- README -->
+        <div class="section">
+
+            <h2>README Summary</h2>
+
+            <div class="content-box">
+{{ readme }}
+            </div>
+
+        </div>
+
+        <!-- Pull Request Summary -->
+        <div class="section">
+
+            <h2>Pull Request Summary</h2>
+
+            <div class="content-box">
+{{ pr_summary }}
+            </div>
+
+        </div>
+
+        <!-- Deployment Changes -->
+        <div class="section">
+
+            <h2>Deployment Changes</h2>
+
+            <div class="content-box">
+{{ deployment_summary }}
+            </div>
+
+        </div>
+
+        <!-- Email Docs -->
+        <div class="section" id="email-panel">
+
+            <h2>Email Documentation</h2>
+
+            <form class="email-form" action="{{ url_for('email_docs') }}" method="POST">
+
+                <input type="hidden" name="project_name" value="{{ project_name }}">
+                <input type="hidden" name="generated_date" value="{{ generated_date }}">
+                <textarea name="documentation" hidden>{{ documentation }}</textarea>
+                <textarea name="readme" hidden>{{ readme }}</textarea>
+                <textarea name="pr_summary" hidden>{{ pr_summary }}</textarea>
+                <textarea name="deployment_summary" hidden>{{ deployment_summary }}</textarea>
+
+                <label for="email">Receiver Email</label>
+
+                <div class="email-row">
+
+                    <input
+                        id="email"
+                        class="email-input"
+                        type="email"
+                        name="email"
+                        placeholder="judge@example.com"
+                        required
+                    >
+
+                    <button class="action-btn" type="submit">
+                        Send Email
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-note">
+
+            Powered by Gemini AI with Offline Fallback | DocuMind AI
+
+        </div>
+
+    </div>
+
+</body>
+</html>

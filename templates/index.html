@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <h1>DocuMind AI</h1>
+            <p>AI-Powered Technical Documentation Generator</p>
+        </div>
+
+        <!-- Upload Card -->
+        <div class="card">
+
+            <h2>Upload Your Code</h2>
+
+            <form action="/generate-docs" method="POST" enctype="multipart/form-data">
+
+                <!-- File Upload -->
+                <div class="form-group">
+                    <label>Select Code File</label>
+                    <input type="file" name="code_file" required>
+                </div>
+
+                <!-- Project Name -->
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" name="project_name" placeholder="Enter project name" required>
+                </div>
+
+                <!-- Pull Request Input -->
+                <div class="form-group">
+                    <label>Pull Request Description</label>
+                    <textarea 
+                        name="pr_text" 
+                        rows="6"
+                        placeholder="Paste pull request details here..."
+                    ></textarea>
+                </div>
+
+                <!-- Deployment Logs -->
+                <div class="form-group">
+                    <label>Deployment Changes</label>
+                    <textarea 
+                        name="deployment_logs" 
+                        rows="6"
+                        placeholder="Paste deployment logs here..."
+                    ></textarea>
+                </div>
+
+                <!-- Generate Button -->
+                <button type="submit" class="generate-btn">
+                    Generate Documentation
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

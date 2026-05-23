@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | DocuMind AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .top-bar h1 {
+            color: #38bdf8;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .history-card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(56, 189, 248, 0.15);
+            transition: 0.3s ease;
+        }
+
+        .history-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .history-card h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .history-card p {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #38bdf8;
+            color: #0f172a;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 16px;
+            background: #38bdf8;
+            color: #0f172a;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background: #0ea5e9;
+        }
+
+        .empty-message {
+            text-align: center;
+            margin-top: 50px;
+            color: #94a3b8;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <h1>DocuMind Dashboard</h1>
+
+            <a href="/" class="view-btn">
+                + New Documentation
+            </a>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-grid">
+
+            {% if history %}
+
+                {% for item in history %}
+
+                <div class="history-card">
+
+                    <h3>{{ item.project }}</h3>
+
+                    <p>
+                        Generated on:
+                        {{ item.date }}
+                    </p>
+
+                    <span class="badge">
+                        AI Generated
+                    </span>
+
+                    <br>
+
+                    <a href="/result/{{ loop.index0 }}" class="view-btn">
+                        View Documentation
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-message">
+                    <h2>No Documentation Generated Yet</h2>
+                    <p>
+                        Upload a project to start generating docs.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
